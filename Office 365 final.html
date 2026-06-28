@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ibgame</title>
+
+<style>
+
+body{
+margin:0;
+background:#f1f5f9;
+font-family:Arial;
+padding:30px;
+}
+
+.card{
+max-width:600px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 8px 25px #ccc;
+}
+
+.header{
+background:linear-gradient(135deg,#111827,#2563eb);
+color:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+box-sizing:border-box;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+button,.btn{
+background:#2563eb;
+color:white;
+padding:12px 20px;
+border:0;
+border-radius:10px;
+cursor:pointer;
+text-decoration:none;
+display:inline-block;
+}
+
+.box{
+background:#f8fafc;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="card" id="app">
+
+
+<div class="header">
+<h1><img src="https://i.imgur.com/t0ZfdZt.png"></h1>
+<p>Votre boutique numérique</p>
+</div>
+
+
+
+<!-- GENERATOR -->
+
+<div id="generator">
+
+
+<h2>Créer les liens</h2>
+
+
+<input type="file" id="file" accept=".txt">
+
+
+<input id="activation" placeholder="📄 Lien fichier activation">
+
+
+<button onclick="generate()">
+Créer
+</button>
+
+
+<textarea id="result" placeholder="Les liens ici"></textarea>
+
+
+</div>
+
+</div>
+
+
+
+
+<script>
+
+
+let params=new URLSearchParams(location.search);
+
+let id=params.get("id");
+
+
+
+// PAGE CLIENT
+
+if(id){
+
+
+let data=atob(id).split("|");
+
+
+document.getElementById("app").innerHTML=`
+
+<div class="header">
+
+<h1><img src="https://i.imgur.com/t0ZfdZt.png"></h1>
+
+<p>Votre boutique numérique</p>
+
+</div>
+
+<div style="padding:35px;">
+
+
+<h2>Bonjour 👋</h2>
+
+
+<p>
+Nous vous remercions pour votre commande. Vous disposez désormais d’un compte Microsoft 365 incluant une licence valide à vie. Ce compte vous permet d'activer la suite Office sur 5 appareils simultanés : PC, Mac, tablettes et smartphones. 
+</p>
+
+
+<div class="box">
+
+<h3>📧 Email</h3>
+
+<p><b>${data[0]}</b></p>
+
+
+<h3>🔑 Mot de passe</h3>
+
+<p><b>${data[1]}</b></p>
+
+
+</div>
+
+
+
+<div class="box" style="text-align:center">
+
+<h3>📄 Fichier d'activation</h3>
+
+
+<a class="btn" href="${data[2]}">
+
+⬇️ Télécharger
+
+</a>
+
+
+</div>
+
+<p style="margin-top:25px;">
+⚡ Livraison numérique instantanée.
+</p>
+
+
+
+<p>
+Un problème ou besoin d'aide ? Contactez-nous par email :
+<br>
+<b>gamivofr@gmail.com</b>
+</p>
+
+
+
+<p>
+Cordialement,
+<br>
+<b>L’équipe ibgame 🚀</b>
+</p>
+
+
+</div>
+
+`;
+
+}
+
+
+
+
+
+function generate(){
+
+
+let file=document.getElementById("file").files[0];
+
+let activation=document.getElementById("activation").value;
+
+
+if(!file){
+alert("Choisir un fichier TXT");
+return;
+}
+
+
+
+let reader=new FileReader();
+
+
+
+reader.onload=function(e){
+
+
+let lines=e.target.result
+.split(/\r?\n/)
+.filter(x=>x.trim());
+
+
+
+let output="";
+
+
+
+lines.forEach((line,i)=>{
+
+
+let pos=line.indexOf(":");
+
+
+let email=line.substring(0,pos);
+
+let pass=line.substring(pos+1);
+
+
+
+let data=btoa(
+email+"|"+pass+"|"+activation
+);
+
+
+
+let link=
+window.location.origin+
+window.location.pathname+
+"?id="+data;
+
+
+
+output +=
+"Compte "+(i+1)+" :\n"+
+link+
+"\n\n";
+
+
+});
+
+
+
+document.getElementById("result").value=output;
+
+
+
+}
+
+
+
+reader.readAsText(file);
+
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
